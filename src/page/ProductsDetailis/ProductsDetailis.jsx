@@ -6,7 +6,8 @@ import "./ProductsDetailis.css";
 import { CiShoppingCart } from "react-icons/ci";
 import { FaRegHeart, FaShare } from "react-icons/fa";
 import SlideProduct from "../../components/slideProducts/slideProduct";
-
+import ProductsDetailisLoading from "./ProductsDetailisLoading";
+import SlideProductLoading from "../../components/slideProducts/slideProductLoading";
 export default function ProductsDetailis() {
   const { id } = useParams();
 
@@ -41,7 +42,7 @@ export default function ProductsDetailis() {
       .finally(() => setloadingRelatedProducts(false));
   }, [product?.category]);
 
-  if (loading) return <p>Loading</p>;
+  if (loading) return <ProductsDetailisLoading />;
   if (!product) return <p>Product not found</p>;
 
   return (
@@ -54,12 +55,16 @@ export default function ProductsDetailis() {
             </div>
             <div className="sm_img">
               {product.images.map((img, index) => (
-                <img
-                  key={index}
-                  src={img}
-                  alt={`${product.title} `}
-                  onClick={() => (document.getElementById("big-img").src = img)}
-                />
+                <div className="dev_imge_small">
+                  <img
+                    key={index}
+                    src={img}
+                    alt={`${product.title} `}
+                    onClick={() =>
+                      (document.getElementById("big-img").src = img)
+                    }
+                  />
+                </div>
               ))}
             </div>
           </div>
@@ -100,7 +105,7 @@ export default function ProductsDetailis() {
         </div>
       </div>
       {loadingRelatedProducts ? (
-        <p>Loading related products...</p>
+        <SlideProductLoading />
       ) : (
         <SlideProduct
           key={product.category}

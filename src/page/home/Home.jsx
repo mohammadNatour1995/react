@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import HeroSlider from "../../components/HeroSlider";
 import SlideProduct from "../../components/slideProducts/slideProduct";
-
+import SlideProductLoading from "../../components/slideProducts/slideProductLoading";
 import "./home.css";
 
 const categories = [
@@ -42,17 +42,15 @@ function Home() {
     <div>
       <HeroSlider />
 
-      {lodaing ? (
-        <p>Loading...</p>
-      ) : (
-        categories.map((category) => (
-          <SlideProduct
-            key={category}
-            data={prodcuts[category]}
-            title={category.replace("-", " ")}
-          />
-        ))
-      )}
+      {lodaing
+        ? categories.map((category) => <SlideProductLoading key={category} />)
+        : categories.map((category) => (
+            <SlideProduct
+              key={category}
+              data={prodcuts[category]}
+              title={category.replace("-", " ")}
+            />
+          ))}
     </div>
   );
 }

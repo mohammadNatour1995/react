@@ -36,7 +36,7 @@
 }
 .top_header .header_icons {
   display: flex;
-  gap: 10px;
+  gap: 20px;
 }
 .top_header .header_icons .icon {
   position: relative;
@@ -92,7 +92,7 @@
   overflow: auto;
   clip-path: polygon(0 0, 100% 0, 0 0);
   transition: 0.3s ease-in-out;
-  z-index: 999;
+  z-index: 100;
 }
 .btm_header .categoty_nav .category_nav_list.active {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);

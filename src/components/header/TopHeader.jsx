@@ -27,12 +27,9 @@ export default function TopHeader() {
         </form>
         <div className="header_icons">
           <div className="icon">
-            {" "}
             <CiHeart />
             <span className="count">0</span>
           </div>
-        </div>
-        <div className="header_icons">
           <div className="icon">
             <CiShoppingCart />
             <span className="count">0</span>

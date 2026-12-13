@@ -96,3 +96,24 @@
   border-radius: 100%;
   cursor: pointer;
 }
+.lodaing_SlideProduct .top_slide {
+  height: 105px;
+}
+.lodaing_SlideProduct .top_slide h2 {
+  height: 35px;
+  width: 250px;
+}
+.lodaing_SlideProduct .top_slide p {
+  height: 35px;
+  width: 350px;
+}
+.products_loading {
+  display: flex;
+  gap: 30px;
+}
+.products_loading .img_product {
+}
+.products_loading .content {
+  height: 30px;
+  margin-bottom: 10px;
+}

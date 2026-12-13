@@ -24,9 +24,17 @@
   justify-content: space-between;
   cursor: pointer;
 }
+.item_details .images_item .sm_img .dev_imge_small {
+  width: 24%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 .item_details .images_item .sm_img img {
-  width: 24%;
+  width: auto;
+  max-height: 150px;
+  object-fit: cover;
 }
 .item_details .details_item {
   width: 50%;
@@ -92,4 +100,15 @@
 .item_details .details_item .icons svg:hover {
   fill: var(--white_color);
   transition: 0.3s;
+}
+.lodaing_item .item_details .images_item {
+  height: 600px;
+}
+.lodaing_item .item_details .details_item {
+  height: 600px;
+  padding-top: 100px;
+}
+.lodaing_item .item_details .details_item h5 {
+  margin-bottom: 50px;
+  height: 30px;
 }
