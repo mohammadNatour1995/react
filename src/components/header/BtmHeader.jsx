@@ -34,7 +34,9 @@ export default function BtmHeader() {
               <p>Browse Category</p>
               <IoMdArrowDropdown />
             </div>
-            <div className={`category_nav_list `}>
+            <div
+              className={`category_nav_list ${isCategoryOpen ? "active" : ""}`}
+            >
               {categories.map((category) => (
                 <Link key={category.slug} to={category.slug}>
                   {category.name}

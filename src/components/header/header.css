@@ -94,13 +94,13 @@
   transition: 0.3s ease-in-out;
   z-index: 999;
 }
-.btm_header .categoty_nav .category_nav_list .active {
+.btm_header .categoty_nav .category_nav_list.active {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .btm_header .categoty_nav .category_nav_list a {
   padding: 14px 10px;
-  border-bottom: 1px solid var(border_color);
+  border-bottom: 1px solid var(--border_color);
   font-size: 14px;
 }
 .btm_header .categoty_nav .category_nav_list a:last-child {
