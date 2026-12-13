@@ -4,6 +4,7 @@ import Logo from "../../img/logo.png";
 import { CiSearch } from "react-icons/ci";
 import { CiHeart } from "react-icons/ci";
 import { CiShoppingCart } from "react-icons/ci";
+
 import "./header.css";
 
 export default function TopHeader() {

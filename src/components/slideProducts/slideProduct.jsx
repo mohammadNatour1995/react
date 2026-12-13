@@ -31,7 +31,7 @@ export default function SlideProduct({ data, title }) {
           className="mySwiper"
         >
           {data.map((item) => (
-            <SwiperSlide>
+            <SwiperSlide key={item.id}>
               <Product item={item} />
             </SwiperSlide>
           ))}
