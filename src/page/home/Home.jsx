@@ -1,0 +1,60 @@
+import React, { useEffect, useState } from "react";
+import HeroSlider from "../../components/HeroSlider";
+import SlideProduct from "../../components/slideProducts/slideProduct";
+
+import "./home.css";
+
+const categories = [
+  "smartphones",
+  "mobile-accessories",
+  "tablets",
+  "laptops",
+  "sunglasses",
+];
+
+function Home() {
+  const [prodcuts, setProducts] = useState({});
+  const [lodaing, setLodaing] = useState(true);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const results = await Promise.all(
+          categories.map(async (category) => {
+            const res = await fetch(
+              `https://dummyjson.com/products/category/${category}`,
+            );
+            const data = await res.json();
+            return { [category]: data.products };
+          }),
+        );
+        const productsData = Object.assign({}, ...results);
+        setProducts(productsData);
+      } catch (error) {
+        console.log("Error Feching", error);
+      } finally {
+        setLodaing(false);
+      }
+    };
+    fetchProduct();
+  }, []);
+  return (
+    <div>
+      <HeroSlider />
+
+      {lodaing ? (
+        <p>Loading...</p>
+      ) : (
+        categories.map((category) => (
+          <SlideProduct
+            key={category}
+            data={prodcuts[category]}
+            title={category.replace("-", " ")}
+          />
+        ))
+      )}
+    </div>
+  );
+}
+
+export default Home;
