@@ -16,11 +16,16 @@ export default function BtmHeader() {
   const [categories, setCategories] = useState([]);
   const location = useLocation();
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+
+  useEffect(() => {
+    setIsCategoryOpen(false);
+  }, [location]);
   useEffect(() => {
     fetch("https://dummyjson.com/products/categories")
       .then((res) => res.json())
       .then((data) => setCategories(data));
   }, []);
+
   return (
     <div className="btm_header">
       <div className="container">
@@ -38,7 +43,7 @@ export default function BtmHeader() {
               className={`category_nav_list ${isCategoryOpen ? "active" : ""}`}
             >
               {categories.map((category) => (
-                <Link key={category.slug} to={category.slug}>
+                <Link key={category.slug} to={`category/${category.slug}`}>
                   {category.name}
                 </Link>
               ))}

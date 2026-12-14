@@ -148,3 +148,28 @@
   font-size: 22px;
   fill: var(--white_color);
 }
+/* suggestions */
+.searchBox_contaiener {
+  position: relative;
+}
+.suggestions {
+  position: absolute;
+  background: #fff;
+  width: 100%;
+  list-style: none;
+  border: 1px solid var(--border_color);
+}
+.suggestions li {
+  padding: 5px 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--border_color);
+}
+.suggestions li img {
+  width: 30px;
+}
+.suggestions li span{
+  font-size: 14px;
+  
+}

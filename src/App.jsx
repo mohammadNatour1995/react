@@ -8,6 +8,8 @@ import Cart from "./page/Cart/cart";
 import { Toaster } from "react-hot-toast";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
+import Category from "./page/Category/Category";
+import Search from "./page/Search/Search";
 
 function App() {
   return (
@@ -31,7 +33,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />}></Route>
           <Route path="/cart" element={<Cart />}></Route>
+          <Route path="/search" element={<Search />}></Route>
           <Route path="/products/:id" element={<ProductsDetailis />}></Route>
+          <Route path="/Category/:category" element={<Category />}></Route>
         </Routes>
       </AnimatePresence>
     </>
