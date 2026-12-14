@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import Logo from "../../img/logo.png";
 import { CiSearch } from "react-icons/ci";
 import { CiHeart } from "react-icons/ci";
 import { CiShoppingCart } from "react-icons/ci";
+import { CartContext } from "../context/Cartcontext.jsx";
 
 import "./header.css";
 
 export default function TopHeader() {
+  const { cartItems } = useContext(CartContext);
+
   return (
     <div className="top_header">
       <div className="container">
@@ -31,8 +34,10 @@ export default function TopHeader() {
             <span className="count">0</span>
           </div>
           <div className="icon">
-            <CiShoppingCart />
-            <span className="count">0</span>
+            <Link to="/cart">
+              <CiShoppingCart />
+              <span className="count">{cartItems.length}</span>
+            </Link>
           </div>
         </div>
       </div>

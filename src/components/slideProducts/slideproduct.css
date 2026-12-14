@@ -96,6 +96,31 @@
   border-radius: 100%;
   cursor: pointer;
 }
+.product.in-cart .icons .btn_addToCart {
+  background: var(--main_color);
+  pointer-events: none;
+}
+.product.in-cart .icons .btn_addToCart svg {
+  fill: var(--white_color);
+}
+.product .status_cart {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgb(73, 78, 77);
+}
+.product.in-cart .status_cart {
+  top: 10px;
+}
+.product .status_cart svg {
+  color: rgb(24, 158, 24);
+}
 .lodaing_SlideProduct .top_slide {
   height: 105px;
 }

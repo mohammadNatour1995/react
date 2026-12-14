@@ -3,6 +3,7 @@ import HeroSlider from "../../components/HeroSlider";
 import SlideProduct from "../../components/slideProducts/slideProduct";
 import SlideProductLoading from "../../components/slideProducts/slideProductLoading";
 import "./home.css";
+import PageTransition from "../../components/PageTransition";
 
 const categories = [
   "smartphones",
@@ -39,19 +40,21 @@ function Home() {
     fetchProduct();
   }, []);
   return (
-    <div>
-      <HeroSlider />
+    <PageTransition>
+      <div>
+        <HeroSlider />
 
-      {lodaing
-        ? categories.map((category) => <SlideProductLoading key={category} />)
-        : categories.map((category) => (
-            <SlideProduct
-              key={category}
-              data={prodcuts[category]}
-              title={category.replace("-", " ")}
-            />
-          ))}
-    </div>
+        {lodaing
+          ? categories.map((category) => <SlideProductLoading key={category} />)
+          : categories.map((category) => (
+              <SlideProduct
+                key={category}
+                data={prodcuts[category]}
+                title={category.replace("-", " ")}
+              />
+            ))}
+      </div>
+    </PageTransition>
   );
 }
 

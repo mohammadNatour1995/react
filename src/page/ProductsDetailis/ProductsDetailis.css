@@ -73,8 +73,14 @@
   font-size: 20px;
   border-radius: 2px;
   padding: 10px 20px;
+  border: 1px solid var(--main_color);
+  transition: 0.3s ease-in-out;
 }
-
+.item_details .details_item .btn.in-cart {
+  background: transparent;
+  color: var(--main_color);
+  pointer-events: none;
+}
 .item_details .details_item .icons {
   display: flex;
   right: -50px;
