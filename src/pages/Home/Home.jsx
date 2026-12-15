@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { getProductsByCategory } from "../../api/products";
 import HeroSlider from "../../components/HeroSlider";
-import SlideProduct from "../../components/slideProducts/SlideProduct";
-import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
+import SlideProduct from "../../components/SlideProduct/SlideProduct";
+import SlideProductLoading from "../../components/SlideProduct/SlideProductLoading";
 import "./Home.css";
 import PageTransition from "../../components/PageTransition";
 
@@ -22,10 +23,7 @@ function Home() {
       try {
         const results = await Promise.all(
           categories.map(async (category) => {
-            const res = await fetch(
-              `https://dummyjson.com/products/category/${category}`,
-            );
-            const data = await res.json();
+            const data = await getProductsByCategory(category);
             return { [category]: data.products };
           }),
         );

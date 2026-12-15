@@ -1,11 +1,10 @@
-import { useContext } from "react";
-import { CartContext } from "../../components/context/CartContext.jsx";
-import Product from "../../components/slideProducts/Product";
+import { useCart } from "../../context/CartContext.jsx";
+import Product from "../../components/SlideProduct/Product";
 
 import PageTransition from "../../components/PageTransition";
 
 export default function Favorites() {
-  const { favorites } = useContext(CartContext);
+  const { favorites } = useCart();
 
   return (
     <PageTransition>
@@ -18,8 +17,8 @@ export default function Favorites() {
           <p>No favorite products yet</p>
         ) : (
           <div className="Products">
-            {favorites.map((item, index) => (
-              <Product item={item} key={index} />
+            {favorites.map((item) => (
+              <Product item={item} key={item.id} />
             ))}
           </div>
         )}

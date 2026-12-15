@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { getProductsByCategory } from "../../api/products";
 import { useParams } from "react-router-dom";
-import Product from "../../components/slideProducts/Product";
+import Product from "../../components/SlideProduct/Product";
 import "./Category.css";
-import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
+import SlideProductLoading from "../../components/SlideProduct/SlideProductLoading";
 import PageTransition from "../../components/PageTransition";
 
 export default function Category() {
@@ -13,8 +14,7 @@ export default function Category() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`https://dummyjson.com/products/category/${category}`)
-      .then((res) => res.json())
+    getProductsByCategory(category)
       .then((data) => {
         setCategoryProducts(data);
       })
@@ -40,8 +40,8 @@ export default function Category() {
               </p>
             </div>
             <div className="Products">
-              {categoryProducts.products.map((item, index) => (
-                <Product item={item} key={index} />
+              {categoryProducts.products.map((item) => (
+                <Product item={item} key={item.id} />
               ))}
             </div>
           </div>

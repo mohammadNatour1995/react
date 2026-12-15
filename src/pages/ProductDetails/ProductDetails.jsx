@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { getProductById, getProductsByCategory } from "../../api/products";
 import { useParams } from "react-router-dom";
 import "./ProductDetails.css";
-import SlideProduct from "../../components/slideProducts/SlideProduct";
+import SlideProduct from "../../components/SlideProduct/SlideProduct";
 import ProductDetailsLoading from "./ProductDetailsLoading";
-import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
+import SlideProductLoading from "../../components/SlideProduct/SlideProductLoading";
 import ProductImages from "./ProductImages";
 import ProductInfo from "./ProductInfo";
 import PageTransition from "../../components/PageTransition";
@@ -21,9 +22,7 @@ export default function ProductDetails() {
     const fetchProduct = async () => {
       setLoading(true);
       try {
-        const res = await fetch(`https://dummyjson.com/products/${id}`);
-        if (!res.ok) throw new Error("Product not found");
-        const data = await res.json();
+        const data = await getProductById(id);
         setProduct(data);
       } catch (error) {
         console.log(error);
@@ -39,8 +38,7 @@ export default function ProductDetails() {
 
   useEffect(() => {
     if (!category) return;
-    fetch(`https://dummyjson.com/products/category/${category}`)
-      .then((res) => res.json())
+    getProductsByCategory(category)
       .then((data) => setRelatedProducts(data.products))
       .catch((error) => console.log(error))
       .finally(() => setLoadingRelatedProducts(false));

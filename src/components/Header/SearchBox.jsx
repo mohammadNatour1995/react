@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { searchProducts } from "../../api/products";
 import { CiSearch } from "react-icons/ci";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -29,10 +30,7 @@ export default function SearchBox() {
         return;
       }
       try {
-        const res = await fetch(
-          `https://dummyjson.com/products/search?q=${searchTerm}`,
-        );
-        const data = await res.json();
+        const data = await searchProducts(searchTerm);
         setSuggestions(data.products.slice(0, 5) || []);
       } catch (err) {
         console.log(err);

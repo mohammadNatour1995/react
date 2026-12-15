@@ -1,18 +1,17 @@
-import { useContext } from "react";
 import { FaStar } from "react-icons/fa";
 import { FaRegStarHalfStroke } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
 import { FaShare, FaCheck } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { CiShoppingCart } from "react-icons/ci";
-import { CartContext } from "../context/CartContext.jsx";
+import { useCart } from "../../context/CartContext.jsx";
 import toast from "react-hot-toast";
 
 export default function Product({ item }) {
   const navigate = useNavigate();
 
   const { cartItems, addToCart, addToFavorites, removeFavorites, favorites } =
-    useContext(CartContext);
+    useCart();
 
   const isInCart = cartItems.some((i) => item.id === i.id);
   const isInFavorites = favorites.some((i) => item.id === i.id);

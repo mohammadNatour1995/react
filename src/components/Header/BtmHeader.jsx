@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
+import { getCategories } from "../../api/products";
 import { FiMenu } from "react-icons/fi";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { Link, useLocation } from "react-router-dom";
 import { PiSignOutThin } from "react-icons/pi";
 import { FaUserPlus } from "react-icons/fa";
 
-const NavLinks = [
+const navLinks = [
   { title: "Home", link: "/" },
-  { title: "about", link: "/about" },
-  { title: "Accessories", link: "/Accessories" },
-  { title: "Blog", link: "/Blog" },
-  { title: "Contact", link: "/Contact" },
+  { title: "About", link: "/about" },
+  { title: "Accessories", link: "/accessories" },
+  { title: "Blog", link: "/blog" },
+  { title: "Contact", link: "/contact" },
 ];
 export default function BtmHeader() {
   const [categories, setCategories] = useState([]);
@@ -23,9 +24,9 @@ export default function BtmHeader() {
     setIsCategoryOpen(false);
   }
   useEffect(() => {
-    fetch("https://dummyjson.com/products/categories")
-      .then((res) => res.json())
-      .then((data) => setCategories(data));
+    getCategories()
+      .then((data) => setCategories(data))
+      .catch((error) => console.log(error));
   }, []);
 
   return (
@@ -52,7 +53,7 @@ export default function BtmHeader() {
             </div>
           </div>
           <div className="nav_links">
-            {NavLinks.map((item) => (
+            {navLinks.map((item) => (
               <li
                 key={item.link}
                 className={location.pathname === item.link ? "active" : ""}

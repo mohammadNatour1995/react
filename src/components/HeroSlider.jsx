@@ -1,9 +1,9 @@
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "react-router-dom";
-import heroBanner1 from "../img/hero-banner-1.jpg";
-import heroBanner2 from "../img/hero-banner-2.jpg";
-import heroBanner3 from "../img/hero-banner-3.jpg";
+import heroBanner1 from "../assets/images/hero-banner-1.jpg";
+import heroBanner2 from "../assets/images/hero-banner-2.jpg";
+import heroBanner3 from "../assets/images/hero-banner-3.jpg";
 
 // Import Swiper styles
 import "swiper/css";

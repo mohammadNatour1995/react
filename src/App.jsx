@@ -1,16 +1,16 @@
 import { Route, Routes } from "react-router-dom";
-import BtmHeader from "./components/header/BtmHeader";
-import TopHeader from "./components/header/TopHeader";
+import BtmHeader from "./components/Header/BtmHeader";
+import TopHeader from "./components/Header/TopHeader";
 
-import Home from "./page/home/Home";
-import ProductDetails from "./page/ProductsDetailis/ProductDetails";
-import Cart from "./page/Cart/Cart";
+import Home from "./pages/Home/Home";
+import ProductDetails from "./pages/ProductDetails/ProductDetails";
+import Cart from "./pages/Cart/Cart";
 import { Toaster } from "react-hot-toast";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
-import Category from "./page/Category/Category";
-import Search from "./page/Search/Search";
-import Favorites from "./page/Favorites/Favorites";
+import Category from "./pages/Category/Category";
+import Search from "./pages/Search/Search";
+import Favorites from "./pages/Favorites/Favorites";
 
 function App() {
   return (
@@ -34,11 +34,11 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />}></Route>
           <Route path="/cart" element={<Cart />}></Route>
-          <Route path="/Favorites" element={<Favorites />}></Route>
+          <Route path="/favorites" element={<Favorites />}></Route>
 
           <Route path="/search" element={<Search />}></Route>
           <Route path="/products/:id" element={<ProductDetails />}></Route>
-          <Route path="/Category/:category" element={<Category />}></Route>
+          <Route path="/category/:category" element={<Category />}></Route>
         </Routes>
       </AnimatePresence>
     </>

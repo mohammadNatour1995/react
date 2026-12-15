@@ -1,13 +1,12 @@
 // rfce
-import { useContext } from "react";
 import { FaRegTrashAlt } from "react-icons/fa";
-import { CartContext } from "../../components/context/CartContext.jsx";
+import { useCart } from "../../context/CartContext.jsx";
 import "./Cart.css";
 import PageTransition from "../../components/PageTransition.jsx";
 
 export default function Cart() {
   const { cartItems, increaseQuantity, decreaseQuantity, removeFromCart } =
-    useContext(CartContext);
+    useCart();
   const total = cartItems.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0,
@@ -22,8 +21,8 @@ export default function Cart() {
             {cartItems.length === 0 ? (
               <p>Your cart is empty</p>
             ) : (
-              cartItems.map((item, index) => (
-                <div key={index} className="item_cart">
+              cartItems.map((item) => (
+                <div key={item.id} className="item_cart">
                   <div className="image_name">
                     <div className="image_item">
                       <img src={item.images[0]} alt="" />

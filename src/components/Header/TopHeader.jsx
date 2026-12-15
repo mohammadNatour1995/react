@@ -1,14 +1,13 @@
-import { useContext } from "react";
 import { Link } from "react-router-dom";
-import Logo from "../../img/logo.png";
+import Logo from "../../assets/images/logo.png";
 import { CiHeart } from "react-icons/ci";
 import { CiShoppingCart } from "react-icons/ci";
-import { CartContext } from "../context/CartContext.jsx";
+import { useCart } from "../../context/CartContext.jsx";
 import "./Header.css";
 import SearchBox from "./SearchBox.jsx";
 
 export default function TopHeader() {
-  const { cartItems, favorites } = useContext(CartContext);
+  const { cartItems, favorites } = useCart();
 
   return (
     <div className="top_header">
@@ -18,7 +17,7 @@ export default function TopHeader() {
         </Link>
         <SearchBox />
         <div className="header_icons">
-          <Link to="/Favorites">
+          <Link to="/favorites">
             <div className="icon">
               <CiHeart />
               <span className="count">{favorites.length}</span>
