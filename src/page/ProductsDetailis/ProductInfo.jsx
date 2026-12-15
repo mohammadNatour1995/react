@@ -8,11 +8,21 @@ import { useNavigate } from "react-router-dom";
 import { CartContext } from "../../components/context/CartContext";
 
 function ProductInfo({ product }) {
-  const { cartItems, addToCart } = useContext(CartContext);
+  const { cartItems, addToCart, addToFavorits, removeFavorits, favorits } =
+    useContext(CartContext);
   const isInCart = cartItems.some((i) => product.id === i.id);
+  const isInfavorits = favorits.some((i) => product.id === i.id);
 
   const navigate = useNavigate();
-
+  const handleAddToFav = () => {
+    if (isInfavorits) {
+      removeFavorits(product.id);
+      toast.error(`${product.title} removed from favorits`);
+    } else {
+      addToFavorits(product);
+      toast.success(`${product.title} added to favorits`);
+    }
+  };
   const handelAddToCart = () => {
     addToCart(product);
     toast.success(
@@ -57,8 +67,8 @@ function ProductInfo({ product }) {
         {isInCart ? "item in cart" : "Add to Cart"} <CiShoppingCart />
       </button>
       <div className="icons">
-        <span>
-          <FaRegHeart />
+        <span className={` ${isInfavorits ? "in-fav" : ""}`}>
+          <FaRegHeart onClick={handleAddToFav} />
         </span>
         <span>
           <FaShare />
