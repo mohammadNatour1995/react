@@ -1,5 +1,3 @@
-import React from "react";
-
 function ProductDetailsLoading() {
   return (
     <div className="loading_item">

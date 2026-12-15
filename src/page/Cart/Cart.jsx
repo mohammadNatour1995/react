@@ -1,11 +1,11 @@
 // rfce
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { CartContext } from "../../components/context/CartContext.jsx";
 import "./Cart.css";
 import PageTransition from "../../components/PageTransition.jsx";
 
-export default function cart() {
+export default function Cart() {
   const { cartItems, increaseQuantity, decreaseQuantity, removeFromCart } =
     useContext(CartContext);
   const total = cartItems.reduce(

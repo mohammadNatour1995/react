@@ -1,7 +1,6 @@
-import React, { useRef, useState } from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 // Import Swiper styles
 import "swiper/css";

@@ -1,4 +1,3 @@
-import React, { useRef, useState } from "react";
 import "./SlideProduct.css";
 import Product from "./Product";
 import { Swiper, SwiperSlide } from "swiper/react";

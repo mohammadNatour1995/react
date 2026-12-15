@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import "./ProductDetails.css";
 import SlideProduct from "../../components/slideProducts/SlideProduct";
@@ -33,14 +33,16 @@ export default function ProductDetails() {
     fetchProduct();
   }, [id]);
 
+  const category = product?.category;
+
   useEffect(() => {
-    if (!product) return;
-    fetch(`https://dummyjson.com/products/category/${product.category}`)
+    if (!category) return;
+    fetch(`https://dummyjson.com/products/category/${category}`)
       .then((res) => res.json())
       .then((data) => setRelatedProducts(data.products))
       .catch((error) => console.log(error))
       .finally(() => setLoadingRelatedProducts(false));
-  }, [product?.category]);
+  }, [category]);
 
   if (!product) return <p>Product not found</p>;
 

@@ -1,5 +1,3 @@
-import React from "react";
-
 function SlideProductLoading() {
   return (
     <div className="loading_SlideProduct">
