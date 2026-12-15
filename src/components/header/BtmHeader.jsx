@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiMenu } from "react-icons/fi";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { Link, useLocation } from "react-router-dom";
@@ -17,9 +17,11 @@ export default function BtmHeader() {
   const location = useLocation();
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
-  useEffect(() => {
+  const [prevLocation, setPrevLocation] = useState(location);
+  if (location !== prevLocation) {
+    setPrevLocation(location);
     setIsCategoryOpen(false);
-  }, [location]);
+  }
   useEffect(() => {
     fetch("https://dummyjson.com/products/categories")
       .then((res) => res.json())

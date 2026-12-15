@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CiSearch } from "react-icons/ci";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -7,7 +7,13 @@ export default function SearchBox() {
   const navigate = useNavigate();
   const [suggestions, setSuggestions] = useState([]);
 
+
   const location = useLocation();
+  const [prevLocation, setPrevLocation] = useState(location);
+  if (location !== prevLocation) {
+    setPrevLocation(location);
+    setSuggestions([]);
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -31,17 +37,15 @@ export default function SearchBox() {
       } catch (err) {
         console.log(err);
         setSuggestions([]);
-      } finally {
-        console.log(suggestions);
       }
     };
+    // Wait 300ms after the user stops typing, then search.
     const debounce = setTimeout(() => {
       fetchSuggestions();
     }, 300);
+    // Cancel the old timer when the user types again.
+    return () => clearTimeout(debounce);
   }, [searchTerm]);
-  useEffect(() => {
-    setSuggestions([]);
-  }, [location]);
   return (
     <div className="searchBox_container">
       <form onSubmit={handleSubmit} className="search_box">
