@@ -13,7 +13,7 @@ const navLinks = [
   { title: "Blog", link: "/blog" },
   { title: "Contact", link: "/contact" },
 ];
-export default function BtmHeader() {
+export default function BottomHeader() {
   const [categories, setCategories] = useState([]);
   const location = useLocation();
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);

@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import BtmHeader from "./components/Header/BtmHeader";
+import BottomHeader from "./components/Header/BottomHeader";
 import TopHeader from "./components/Header/TopHeader";
 
 import Home from "./pages/Home/Home";
@@ -17,7 +17,7 @@ function App() {
     <>
       <header>
         <TopHeader />
-        <BtmHeader />
+        <BottomHeader />
       </header>
       <Toaster
         position="bottom-right"
