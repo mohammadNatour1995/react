@@ -14,8 +14,8 @@ const categories = [
 ];
 
 function Home() {
-  const [prodcuts, setProducts] = useState({});
-  const [lodaing, setLodaing] = useState(true);
+  const [products, setProducts] = useState({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -32,9 +32,9 @@ function Home() {
         const productsData = Object.assign({}, ...results);
         setProducts(productsData);
       } catch (error) {
-        console.log("Error Feching", error);
+        console.log("Error fetching", error);
       } finally {
-        setLodaing(false);
+        setLoading(false);
       }
     };
     fetchProduct();
@@ -44,12 +44,12 @@ function Home() {
       <div>
         <HeroSlider />
 
-        {lodaing
+        {loading
           ? categories.map((category) => <SlideProductLoading key={category} />)
           : categories.map((category) => (
               <SlideProduct
                 key={category}
-                data={prodcuts[category]}
+                data={products[category]}
                 title={category.replace("-", " ")}
               />
             ))}

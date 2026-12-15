@@ -33,7 +33,7 @@ export default function Search() {
         ) : results.length > 0 ? (
           <div className="container">
             <div className="top_slide">
-              <h2>Results for :{query}</h2>
+              <h2>Results for: {query}</h2>
             </div>
             <div className="Products">
               {results.map((item, index) => (
@@ -42,8 +42,8 @@ export default function Search() {
             </div>
           </div>
         ) : (
-          <div className="contener">
-            <p>No result found</p>
+          <div className="container">
+            <p>No results found</p>
           </div>
         )}
       </div>

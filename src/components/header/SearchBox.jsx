@@ -3,28 +3,28 @@ import { CiSearch } from "react-icons/ci";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export default function SearchBox() {
-  const [searchTrem, setSearchTrem] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
   const [suggestions, setSuggestions] = useState([]);
 
   const location = useLocation();
 
-  const handelSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (searchTrem.trim()) {
-      navigate(`/search?query=${encodeURIComponent(searchTrem.trim())}`);
+    if (searchTerm.trim()) {
+      navigate(`/search?query=${encodeURIComponent(searchTerm.trim())}`);
     }
     setSuggestions([]);
   };
   useEffect(() => {
     const fetchSuggestions = async () => {
-      if (!searchTrem.trim()) {
+      if (!searchTerm.trim()) {
         setSuggestions([]);
         return;
       }
       try {
         const res = await fetch(
-          `https://dummyjson.com/products/search?q=${searchTrem}`,
+          `https://dummyjson.com/products/search?q=${searchTerm}`,
         );
         const data = await res.json();
         setSuggestions(data.products.slice(0, 5) || []);
@@ -38,20 +38,20 @@ export default function SearchBox() {
     const debounce = setTimeout(() => {
       fetchSuggestions();
     }, 300);
-  }, [searchTrem]);
+  }, [searchTerm]);
   useEffect(() => {
     setSuggestions([]);
   }, [location]);
   return (
-    <div className="searchBox_contaiener">
-      <form onSubmit={handelSubmit} className="search_box">
+    <div className="searchBox_container">
+      <form onSubmit={handleSubmit} className="search_box">
         <input
           type="text"
           name="Search"
           id="search"
           autoComplete="off"
           placeholder="Search for products"
-          onChange={(e) => setSearchTrem(e.target.value)}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
         <button type="submit">
           <CiSearch />

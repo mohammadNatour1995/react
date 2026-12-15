@@ -2,24 +2,24 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import "./ProductDetails.css";
 import SlideProduct from "../../components/slideProducts/SlideProduct";
-import ProductsDetailisLoading from "./ProductDetailsLoading";
+import ProductDetailsLoading from "./ProductDetailsLoading";
 import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
 import ProductImages from "./ProductImages";
 import ProductInfo from "./ProductInfo";
 import PageTransition from "../../components/PageTransition";
 
-export default function ProductsDetailis() {
+export default function ProductDetails() {
   const { id } = useParams();
 
   const [product, setProduct] = useState(null);
-  const [loading, setloading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   const [relatedProducts, setRelatedProducts] = useState([]);
-  const [loadingRelatedProducts, setloadingRelatedProducts] = useState(true);
+  const [loadingRelatedProducts, setLoadingRelatedProducts] = useState(true);
 
   useEffect(() => {
     const fetchProduct = async () => {
-      setloading(true);
+      setLoading(true);
       try {
         const res = await fetch(`https://dummyjson.com/products/${id}`);
         const data = await res.json();
@@ -27,7 +27,7 @@ export default function ProductsDetailis() {
       } catch (error) {
         console.log(error);
       } finally {
-        setloading(false);
+        setLoading(false);
       }
     };
     fetchProduct();
@@ -39,7 +39,7 @@ export default function ProductsDetailis() {
       .then((res) => res.json())
       .then((data) => setRelatedProducts(data.products))
       .catch((error) => console.log(error))
-      .finally(() => setloadingRelatedProducts(false));
+      .finally(() => setLoadingRelatedProducts(false));
   }, [product?.category]);
 
   if (!product) return <p>Product not found</p>;
@@ -48,7 +48,7 @@ export default function ProductsDetailis() {
     <PageTransition key={product.id}>
       <div>
         {loading ? (
-          <ProductsDetailisLoading />
+          <ProductDetailsLoading />
         ) : (
           <div className="item_details">
             <div className="container">

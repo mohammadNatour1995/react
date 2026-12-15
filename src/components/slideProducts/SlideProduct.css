@@ -127,14 +127,14 @@
 .product .status_cart svg {
   color: rgb(24, 158, 24);
 }
-.lodaing_SlideProduct .top_slide {
+.loading_SlideProduct .top_slide {
   height: 105px;
 }
-.lodaing_SlideProduct .top_slide h2 {
+.loading_SlideProduct .top_slide h2 {
   height: 35px;
   width: 250px;
 }
-.lodaing_SlideProduct .top_slide p {
+.loading_SlideProduct .top_slide p {
   height: 35px;
   width: 350px;
 }

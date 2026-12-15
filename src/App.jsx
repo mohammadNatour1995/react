@@ -3,7 +3,7 @@ import BtmHeader from "./components/header/BtmHeader";
 import TopHeader from "./components/header/TopHeader";
 
 import Home from "./page/home/Home";
-import ProductsDetailis from "./page/ProductsDetailis/ProductDetails";
+import ProductDetails from "./page/ProductsDetailis/ProductDetails";
 import Cart from "./page/Cart/Cart";
 import { Toaster } from "react-hot-toast";
 import ScrollToTop from "./components/ScrollToTop";
@@ -37,7 +37,7 @@ function App() {
           <Route path="/Favorites" element={<Favorites />}></Route>
 
           <Route path="/search" element={<Search />}></Route>
-          <Route path="/products/:id" element={<ProductsDetailis />}></Route>
+          <Route path="/products/:id" element={<ProductDetails />}></Route>
           <Route path="/Category/:category" element={<Category />}></Route>
         </Routes>
       </AnimatePresence>

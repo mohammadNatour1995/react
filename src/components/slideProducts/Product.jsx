@@ -11,23 +11,23 @@ import toast from "react-hot-toast";
 export default function Product({ item }) {
   const navigate = useNavigate();
 
-  const { cartItems, addToCart, addToFavorits, removeFavorits, favorits } =
+  const { cartItems, addToCart, addToFavorites, removeFavorites, favorites } =
     useContext(CartContext);
 
   const isInCart = cartItems.some((i) => item.id === i.id);
-  const isInfavorits = favorits.some((i) => item.id === i.id);
+  const isInFavorites = favorites.some((i) => item.id === i.id);
 
   const handleAddToFav = () => {
-    if (isInfavorits) {
-      removeFavorits(item.id);
-      toast.error(`${item.title} removed from favorits`);
+    if (isInFavorites) {
+      removeFavorites(item.id);
+      toast.error(`${item.title} removed from favorites`);
     } else {
-      addToFavorits(item);
-      toast.success(`${item.title} added to favorits`);
+      addToFavorites(item);
+      toast.success(`${item.title} added to favorites`);
     }
   };
 
-  const handelAddToCart = () => {
+  const handleAddToCart = () => {
     addToCart(item);
     toast.success(
       <div className="toast-wrapper">
@@ -65,10 +65,10 @@ export default function Product({ item }) {
         </p>
       </Link>
       <div className="icons">
-        <span className="btn_addToCart" onClick={() => handelAddToCart()}>
+        <span className="btn_addToCart" onClick={() => handleAddToCart()}>
           <CiShoppingCart />
         </span>
-        <span className={`${isInfavorits ? "in-fav" : ""}`}>
+        <span className={`${isInFavorites ? "in-fav" : ""}`}>
           <FaRegHeart onClick={handleAddToFav} />
         </span>
         <span>

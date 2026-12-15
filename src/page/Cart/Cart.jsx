@@ -6,7 +6,7 @@ import "./Cart.css";
 import PageTransition from "../../components/PageTransition.jsx";
 
 export default function cart() {
-  const { cartItems, increaseQuantity, decressQuantity, removeFromCart } =
+  const { cartItems, increaseQuantity, decreaseQuantity, removeFromCart } =
     useContext(CartContext);
   const total = cartItems.reduce(
     (acc, item) => acc + item.price * item.quantity,
@@ -17,7 +17,7 @@ export default function cart() {
     <PageTransition>
       <div className="checkout">
         <div className="orderSummary">
-          <h1>order Summary</h1>
+          <h1>Order Summary</h1>
           <div className="items">
             {cartItems.length === 0 ? (
               <p>Your cart is empty</p>
@@ -33,7 +33,7 @@ export default function cart() {
                         <h4>{item.name}</h4>
                         <p>${item.price.toFixed(2)}</p>
                         <div className="quantity_control">
-                          <button onClick={() => decressQuantity(item.id)}>
+                          <button onClick={() => decreaseQuantity(item.id)}>
                             -
                           </button>
                           <span className="quantity">{item.quantity}</span>
@@ -57,7 +57,7 @@ export default function cart() {
           <div className="bottom_summary">
             <div className="shop_table">
               <p>Total:</p>
-              <span className="total_checckout">${total.toFixed(2)}</span>
+              <span className="total_checkout">${total.toFixed(2)}</span>
             </div>
             <div className="button_div">
               <button className="submit">Place Order</button>

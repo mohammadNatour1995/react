@@ -6,7 +6,7 @@ function ProductImages({ product }) {
       </div>
       <div className="sm_img">
         {product.images.map((img, index) => (
-          <div className="dev_imge_small" key={index}>
+          <div className="div_img_small" key={index}>
             <img
               src={img}
               alt={`${product.title} `}

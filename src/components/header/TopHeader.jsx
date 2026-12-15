@@ -8,7 +8,7 @@ import "./Header.css";
 import SearchBox from "./SearchBox.jsx";
 
 export default function TopHeader() {
-  const { cartItems, favorits } = useContext(CartContext);
+  const { cartItems, favorites } = useContext(CartContext);
 
   return (
     <div className="top_header">
@@ -21,7 +21,7 @@ export default function TopHeader() {
           <Link to="/Favorites">
             <div className="icon">
               <CiHeart />
-              <span className="count">{favorits.length}</span>
+              <span className="count">{favorites.length}</span>
             </div>
           </Link>
           <div className="icon">

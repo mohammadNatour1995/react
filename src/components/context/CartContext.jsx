@@ -3,30 +3,30 @@ import React, { createContext, useState, useEffect } from "react";
 export const CartContext = createContext();
 
 export default function CartProvider({ children }) {
-  //favorits
-  const [favorits, setFavorits] = useState(() => {
-    const saveFavorits = localStorage.getItem("favoritsItems");
-    return saveFavorits ? JSON.parse(saveFavorits) : [];
+  //favorites
+  const [favorites, setFavorites] = useState(() => {
+    const savedFavorites = localStorage.getItem("favoriteItems");
+    return savedFavorites ? JSON.parse(savedFavorites) : [];
   });
 
-  const removeFavorits = (id) => {
-    setFavorits((prevItems) => prevItems.filter((item) => item.id !== id));
+  const removeFavorites = (id) => {
+    setFavorites((prevItems) => prevItems.filter((item) => item.id !== id));
   };
-  const addToFavorits = (item) => {
-    setFavorits((prevItems) => {
+  const addToFavorites = (item) => {
+    setFavorites((prevItems) => {
       if (prevItems.some((i) => i.id === item.id)) return prevItems;
       return [...prevItems, item];
     });
   };
 
   useEffect(() => {
-    localStorage.setItem("favoritsItems", JSON.stringify(favorits));
-  }, [favorits]);
+    localStorage.setItem("favoriteItems", JSON.stringify(favorites));
+  }, [favorites]);
 
   //cart
   const [cartItems, setCartItems] = useState(() => {
-    const saveCart = localStorage.getItem("cartItems");
-    return saveCart ? JSON.parse(saveCart) : [];
+    const savedCart = localStorage.getItem("cartItems");
+    return savedCart ? JSON.parse(savedCart) : [];
   });
 
   const increaseQuantity = (id) => {
@@ -37,7 +37,7 @@ export default function CartProvider({ children }) {
     );
   };
 
-  const decressQuantity = (id) => {
+  const decreaseQuantity = (id) => {
     setCartItems((prevItems) =>
       prevItems.map((item) =>
         item.id === id && item.quantity > 1
@@ -64,11 +64,11 @@ export default function CartProvider({ children }) {
         cartItems,
         addToCart,
         increaseQuantity,
-        decressQuantity,
+        decreaseQuantity,
         removeFromCart,
-        addToFavorits,
-        removeFavorits,
-        favorits,
+        addToFavorites,
+        removeFavorites,
+        favorites,
       }}
     >
       {children}

@@ -24,7 +24,7 @@
   justify-content: space-between;
   cursor: pointer;
 }
-.item_details .images_item .sm_img .dev_imge_small {
+.item_details .images_item .sm_img .div_img_small {
   width: 24%;
   display: flex;
   justify-content: center;
@@ -113,14 +113,14 @@
   fill: var(--white_color);
   transition: 0.3s;
 }
-.lodaing_item .item_details .images_item {
+.loading_item .item_details .images_item {
   height: 600px;
 }
-.lodaing_item .item_details .details_item {
+.loading_item .item_details .details_item {
   height: 600px;
   padding-top: 100px;
 }
-.lodaing_item .item_details .details_item h5 {
+.loading_item .item_details .details_item h5 {
   margin-bottom: 50px;
   height: 30px;
 }

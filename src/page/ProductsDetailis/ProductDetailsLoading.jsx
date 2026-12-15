@@ -1,18 +1,18 @@
 import React from "react";
 
-function ProductsDetailisLoading() {
+function ProductDetailsLoading() {
   return (
-    <div className="lodaing_item">
+    <div className="loading_item">
       <div className="item_details">
         <div className="container">
-          <div className="images_item skeltion"></div>
+          <div className="images_item skeleton"></div>
           <div className="details_item">
-            <h5 className="Loading_TextDetailsItem skeltion"></h5>
-            <h5 className="Loading_TextDetailsItem skeltion"></h5>
-            <h5 className="Loading_TextDetailsItem skeltion"></h5>
-            <h5 className="Loading_TextDetailsItem skeltion"></h5>
-            <h5 className="Loading_TextDetailsItem skeltion"></h5>
-            <h5 className="Loading_TextDetailsItem skeltion"></h5>
+            <h5 className="Loading_TextDetailsItem skeleton"></h5>
+            <h5 className="Loading_TextDetailsItem skeleton"></h5>
+            <h5 className="Loading_TextDetailsItem skeleton"></h5>
+            <h5 className="Loading_TextDetailsItem skeleton"></h5>
+            <h5 className="Loading_TextDetailsItem skeleton"></h5>
+            <h5 className="Loading_TextDetailsItem skeleton"></h5>
           </div>
         </div>
       </div>
@@ -20,4 +20,4 @@ function ProductsDetailisLoading() {
   );
 }
 
-export default ProductsDetailisLoading;
+export default ProductDetailsLoading;

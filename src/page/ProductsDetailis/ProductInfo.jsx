@@ -8,22 +8,22 @@ import { useNavigate } from "react-router-dom";
 import { CartContext } from "../../components/context/CartContext";
 
 function ProductInfo({ product }) {
-  const { cartItems, addToCart, addToFavorits, removeFavorits, favorits } =
+  const { cartItems, addToCart, addToFavorites, removeFavorites, favorites } =
     useContext(CartContext);
   const isInCart = cartItems.some((i) => product.id === i.id);
-  const isInfavorits = favorits.some((i) => product.id === i.id);
+  const isInFavorites = favorites.some((i) => product.id === i.id);
 
   const navigate = useNavigate();
   const handleAddToFav = () => {
-    if (isInfavorits) {
-      removeFavorits(product.id);
-      toast.error(`${product.title} removed from favorits`);
+    if (isInFavorites) {
+      removeFavorites(product.id);
+      toast.error(`${product.title} removed from favorites`);
     } else {
-      addToFavorits(product);
-      toast.success(`${product.title} added to favorits`);
+      addToFavorites(product);
+      toast.success(`${product.title} added to favorites`);
     }
   };
-  const handelAddToCart = () => {
+  const handleAddToCart = () => {
     addToCart(product);
     toast.success(
       <div className="toast-wrapper">
@@ -62,12 +62,12 @@ function ProductInfo({ product }) {
       </h5>
       <button
         className={`btn  ${isInCart ? "in-cart" : ""}`}
-        onClick={handelAddToCart}
+        onClick={handleAddToCart}
       >
         {isInCart ? "item in cart" : "Add to Cart"} <CiShoppingCart />
       </button>
       <div className="icons">
-        <span className={` ${isInfavorits ? "in-fav" : ""}`}>
+        <span className={` ${isInFavorites ? "in-fav" : ""}`}>
           <FaRegHeart onClick={handleAddToFav} />
         </span>
         <span>

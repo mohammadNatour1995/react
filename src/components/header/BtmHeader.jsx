@@ -30,7 +30,7 @@ export default function BtmHeader() {
     <div className="btm_header">
       <div className="container">
         <nav className="nav">
-          <div className="categoty_nav">
+          <div className="category_nav">
             <div
               onClick={() => setIsCategoryOpen(!isCategoryOpen)}
               className="category_btn"
