@@ -33,7 +33,7 @@ function HeroSlider() {
                   Shop Now
                 </Link>
               </div>
-              <img src="src/img/banner_Hero1.jpg" title="image" />
+              <img src="src/img/hero-banner-1.jpg" title="image" />
             </SwiperSlide>
             <SwiperSlide>
               <div className="content">
@@ -46,7 +46,7 @@ function HeroSlider() {
                   Shop Now
                 </Link>
               </div>
-              <img src="src/img/banner_Hero2.jpg" title="image" />
+              <img src="src/img/hero-banner-2.jpg" title="image" />
             </SwiperSlide>
             <SwiperSlide>
               <div className="content">
@@ -59,7 +59,7 @@ function HeroSlider() {
                   Shop Now
                 </Link>
               </div>
-              <img src="src/img/banner_Hero3.jpg" title="image" />
+              <img src="src/img/hero-banner-3.jpg" title="image" />
             </SwiperSlide>
           </Swiper>
         </div>

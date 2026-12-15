@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import PageTransition from "../../components/PageTransition";
-import SlideProductLoading from "../../components/slideProducts/slideProductLoading";
-import Product from "../../components/slideProducts/product";
+import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
+import Product from "../../components/slideProducts/Product";
 
 export default function Search() {
   const query = new URLSearchParams(useLocation().search).get("query");

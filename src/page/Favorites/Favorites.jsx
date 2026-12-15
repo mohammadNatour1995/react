@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { CartContext } from "../../components/context/CartContext.jsx";
-import Product from "../../components/slideProducts/product";
+import Product from "../../components/slideProducts/Product";
 
 import PageTransition from "../../components/PageTransition";
 

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "./ProductsDetailis.css";
-import SlideProduct from "../../components/slideProducts/slideProduct";
-import ProductsDetailisLoading from "./ProductsDetailisLoading";
-import SlideProductLoading from "../../components/slideProducts/slideProductLoading";
+import "./ProductDetails.css";
+import SlideProduct from "../../components/slideProducts/SlideProduct";
+import ProductsDetailisLoading from "./ProductDetailsLoading";
+import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
 import ProductImages from "./ProductImages";
 import ProductInfo from "./ProductInfo";
 import PageTransition from "../../components/PageTransition";

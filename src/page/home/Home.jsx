@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import HeroSlider from "../../components/HeroSlider";
-import SlideProduct from "../../components/slideProducts/slideProduct";
-import SlideProductLoading from "../../components/slideProducts/slideProductLoading";
-import "./home.css";
+import SlideProduct from "../../components/slideProducts/SlideProduct";
+import SlideProductLoading from "../../components/slideProducts/SlideProductLoading";
+import "./Home.css";
 import PageTransition from "../../components/PageTransition";
 
 const categories = [

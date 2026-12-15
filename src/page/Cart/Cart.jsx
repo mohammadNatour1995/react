@@ -2,7 +2,7 @@
 import React, { useContext } from "react";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { CartContext } from "../../components/context/CartContext.jsx";
-import "./cart.css";
+import "./Cart.css";
 import PageTransition from "../../components/PageTransition.jsx";
 
 export default function cart() {

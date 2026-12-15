@@ -3,8 +3,8 @@ import BtmHeader from "./components/header/BtmHeader";
 import TopHeader from "./components/header/TopHeader";
 
 import Home from "./page/home/Home";
-import ProductsDetailis from "./page/ProductsDetailis/ProductsDetailis";
-import Cart from "./page/Cart/cart";
+import ProductsDetailis from "./page/ProductsDetailis/ProductDetails";
+import Cart from "./page/Cart/Cart";
 import { Toaster } from "react-hot-toast";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";

@@ -4,7 +4,7 @@ import Logo from "../../img/logo.png";
 import { CiHeart } from "react-icons/ci";
 import { CiShoppingCart } from "react-icons/ci";
 import { CartContext } from "../context/CartContext.jsx";
-import "./header.css";
+import "./Header.css";
 import SearchBox from "./SearchBox.jsx";
 
 export default function TopHeader() {
