@@ -10,7 +10,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
 import Category from "./page/Category/Category";
 import Search from "./page/Search/Search";
-import Favorites from "./page/favorites/favorites";
+import Favorites from "./page/Favorites/Favorites";
 
 function App() {
   return (

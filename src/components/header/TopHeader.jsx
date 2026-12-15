@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Logo from "../../img/logo.png";
 import { CiHeart } from "react-icons/ci";
 import { CiShoppingCart } from "react-icons/ci";
-import { CartContext } from "../context/Cartcontext.jsx";
+import { CartContext } from "../context/CartContext.jsx";
 import "./header.css";
 import SearchBox from "./SearchBox.jsx";
 

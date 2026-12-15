@@ -5,7 +5,7 @@ import { FaRegHeart } from "react-icons/fa";
 import { FaShare, FaCheck } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { CiShoppingCart } from "react-icons/ci";
-import { CartContext } from "../context/Cartcontext.jsx";
+import { CartContext } from "../context/CartContext.jsx";
 import toast from "react-hot-toast";
 
 export default function Product({ item }) {
