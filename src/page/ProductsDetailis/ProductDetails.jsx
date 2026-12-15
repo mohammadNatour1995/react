@@ -22,10 +22,12 @@ export default function ProductDetails() {
       setLoading(true);
       try {
         const res = await fetch(`https://dummyjson.com/products/${id}`);
+        if (!res.ok) throw new Error("Product not found");
         const data = await res.json();
         setProduct(data);
       } catch (error) {
         console.log(error);
+        setProduct(null);
       } finally {
         setLoading(false);
       }
@@ -44,7 +46,9 @@ export default function ProductDetails() {
       .finally(() => setLoadingRelatedProducts(false));
   }, [category]);
 
-  if (!product) return <p>Product not found</p>;
+  if (!product) {
+    return loading ? <ProductDetailsLoading /> : <p>Product not found</p>;
+  }
 
   return (
     <PageTransition key={product.id}>

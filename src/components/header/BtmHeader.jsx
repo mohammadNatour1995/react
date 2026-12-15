@@ -45,7 +45,7 @@ export default function BtmHeader() {
               className={`category_nav_list ${isCategoryOpen ? "active" : ""}`}
             >
               {categories.map((category) => (
-                <Link key={category.slug} to={`category/${category.slug}`}>
+                <Link key={category.slug} to={`/category/${category.slug}`}>
                   {category.name}
                 </Link>
               ))}

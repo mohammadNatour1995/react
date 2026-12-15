@@ -30,7 +30,7 @@ export default function Cart() {
                     </div>
                     <div className="content">
                       <div className="info">
-                        <h4>{item.name}</h4>
+                        <h4>{item.title}</h4>
                         <p>${item.price.toFixed(2)}</p>
                         <div className="quantity_control">
                           <button onClick={() => decreaseQuantity(item.id)}>

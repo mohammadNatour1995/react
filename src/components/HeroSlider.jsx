@@ -1,6 +1,9 @@
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "react-router-dom";
+import heroBanner1 from "../img/hero-banner-1.jpg";
+import heroBanner2 from "../img/hero-banner-2.jpg";
+import heroBanner3 from "../img/hero-banner-3.jpg";
 
 // Import Swiper styles
 import "swiper/css";
@@ -32,7 +35,7 @@ function HeroSlider() {
                   Shop Now
                 </Link>
               </div>
-              <img src="src/img/hero-banner-1.jpg" title="image" />
+              <img src={heroBanner1} alt="Hero banner 1" />
             </SwiperSlide>
             <SwiperSlide>
               <div className="content">
@@ -45,7 +48,7 @@ function HeroSlider() {
                   Shop Now
                 </Link>
               </div>
-              <img src="src/img/hero-banner-2.jpg" title="image" />
+              <img src={heroBanner2} alt="Hero banner 2" />
             </SwiperSlide>
             <SwiperSlide>
               <div className="content">
@@ -58,7 +61,7 @@ function HeroSlider() {
                   Shop Now
                 </Link>
               </div>
-              <img src="src/img/hero-banner-3.jpg" title="image" />
+              <img src={heroBanner3} alt="Hero banner 3" />
             </SwiperSlide>
           </Swiper>
         </div>

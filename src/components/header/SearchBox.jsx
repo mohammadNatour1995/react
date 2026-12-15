@@ -65,7 +65,7 @@ export default function SearchBox() {
       {suggestions.length > 0 && (
         <ul className="suggestions">
           {suggestions.map((item) => (
-            <Link to={`products/${item.id}`} key={item.id}>
+            <Link to={`/products/${item.id}`} key={item.id}>
               <li key={item.id}>
                 <img src={item.images[0]} alt="" />
                 <span>{item.title}</span>
