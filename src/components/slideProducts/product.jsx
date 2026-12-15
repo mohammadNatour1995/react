@@ -10,8 +10,23 @@ import toast from "react-hot-toast";
 
 export default function Product({ item }) {
   const navigate = useNavigate();
-  const { cartItems, addToCart } = useContext(CartContext);
+
+  const { cartItems, addToCart, addToFavorits, removeFavorits, favorits } =
+    useContext(CartContext);
+
   const isInCart = cartItems.some((i) => item.id === i.id);
+  const isInfavorits = favorits.some((i) => item.id === i.id);
+
+  const handleAddToFav = () => {
+    if (isInfavorits) {
+      removeFavorits(item.id);
+      toast.error(`${item.title} removed from favorits`);
+    } else {
+      addToFavorits(item);
+      toast.success(`${item.title} added to favorits`);
+    }
+  };
+
   const handelAddToCart = () => {
     addToCart(item);
     toast.success(
@@ -53,8 +68,8 @@ export default function Product({ item }) {
         <span className="btn_addToCart" onClick={() => handelAddToCart()}>
           <CiShoppingCart />
         </span>
-        <span>
-          <FaRegHeart />
+        <span className={`${isInfavorits ? "in-fav" : ""}`}>
+          <FaRegHeart onClick={handleAddToFav} />
         </span>
         <span>
           <FaShare />

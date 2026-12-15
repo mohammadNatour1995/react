@@ -3,6 +3,27 @@ import React, { createContext, useState, useEffect } from "react";
 export const CartContext = createContext();
 
 export default function CartProvider({ children }) {
+  //favorits
+  const [favorits, setFavorits] = useState(() => {
+    const saveFavorits = localStorage.getItem("favoritsItems");
+    return saveFavorits ? JSON.parse(saveFavorits) : [];
+  });
+
+  const removeFavorits = (id) => {
+    setFavorits((prevItems) => prevItems.filter((item) => item.id !== id));
+  };
+  const addToFavorits = (item) => {
+    setFavorits((prevItems) => {
+      if (prevItems.some((i) => i.id === item.id)) return prevItems;
+      return [...prevItems, item];
+    });
+  };
+
+  useEffect(() => {
+    localStorage.setItem("favoritsItems", JSON.stringify(favorits));
+  }, [favorits]);
+
+  //cart
   const [cartItems, setCartItems] = useState(() => {
     const saveCart = localStorage.getItem("cartItems");
     return saveCart ? JSON.parse(saveCart) : [];
@@ -45,6 +66,9 @@ export default function CartProvider({ children }) {
         increaseQuantity,
         decressQuantity,
         removeFromCart,
+        addToFavorits,
+        removeFavorits,
+        favorits,
       }}
     >
       {children}

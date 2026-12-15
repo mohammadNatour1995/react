@@ -4,12 +4,11 @@ import Logo from "../../img/logo.png";
 import { CiHeart } from "react-icons/ci";
 import { CiShoppingCart } from "react-icons/ci";
 import { CartContext } from "../context/Cartcontext.jsx";
-
 import "./header.css";
 import SearchBox from "./SearchBox.jsx";
 
 export default function TopHeader() {
-  const { cartItems } = useContext(CartContext);
+  const { cartItems, favorits } = useContext(CartContext);
 
   return (
     <div className="top_header">
@@ -19,10 +18,12 @@ export default function TopHeader() {
         </Link>
         <SearchBox />
         <div className="header_icons">
-          <div className="icon">
-            <CiHeart />
-            <span className="count">0</span>
-          </div>
+          <Link to="/Favorites">
+            <div className="icon">
+              <CiHeart />
+              <span className="count">{favorits.length}</span>
+            </div>
+          </Link>
           <div className="icon">
             <Link to="/cart">
               <CiShoppingCart />

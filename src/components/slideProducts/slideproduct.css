@@ -96,6 +96,12 @@
   border-radius: 100%;
   cursor: pointer;
 }
+.product .icons span.in-fav {
+  background: var(--main_color);
+}
+.product .icons span.in-fav svg {
+  fill: var(--white_color);
+}
 .product.in-cart .icons .btn_addToCart {
   background: var(--main_color);
   pointer-events: none;

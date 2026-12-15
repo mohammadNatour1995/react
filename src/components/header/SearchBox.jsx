@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { CiSearch } from "react-icons/ci";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { it } from "vitest";
 
 export default function SearchBox() {
   const [searchTrem, setSearchTrem] = useState("");
